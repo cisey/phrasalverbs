@@ -1,5 +1,7 @@
 # 📚 Phrasal Verb Rehberi
 
+**Kod lisansı:** [MIT](LICENSE), yalnızca `cisey` tarafından yazılan özgün kodu kapsar. Sözlük içeriği, örnek cümleler, görseller ve üçüncü taraf Hugo/PaperMod bileşenleri kapsam dışındadır.
+
 **4.418 İngilizce phrasal verb** için net Türkçe anlamlar, doğal örnek cümleler, telaffuz (IPA + sesli okuma), köken bilgisi, eş/zıt anlamlılar ve kullanım notları sunan hızlı, reklamsız ve mobil uyumlu çalışma rehberi.
 
 🌐 **Canlı site:** [https://cisey.github.io/phrasalverbs/](https://cisey.github.io/phrasalverbs/)
