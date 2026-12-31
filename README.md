@@ -4,7 +4,7 @@
 
 **4.418 İngilizce phrasal verb** için net Türkçe anlamlar, doğal örnek cümleler, telaffuz (IPA + sesli okuma), köken bilgisi, eş/zıt anlamlılar ve kullanım notları sunan hızlı, reklamsız ve mobil uyumlu çalışma rehberi.
 
-🌐 **Canlı site:** [https://cisey.github.io/phrasalverbs/](https://cisey.github.io/phrasalverbs/)
+🌐 **Canlı site:** [https://phrasalverb.org/](https://phrasalverb.org/)
 
 🗂️ **Diğer projeler:** [https://cisey.github.io/](https://cisey.github.io/)
 

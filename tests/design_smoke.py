@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://cisey.github.io/phrasalverbs/'
+BASE = 'https://phrasalverb.org/'
 CDN = 'https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js'
 # The existing local asset contains the same Fuse 7.0.0 runtime followed by
 # PaperMod's separate search UI IIFE. Use only the runtime for the CDN fixture.
@@ -41,7 +41,7 @@ def route_site(route):
     if url == CDN:
         return route.fulfill(status=200, content_type='application/javascript', body=FUSE)
     if url.startswith(BASE):
-        path = unquote(urlsplit(url).path).removeprefix('/phrasalverbs/')
+        path = unquote(urlsplit(url).path).removeprefix('/')
         resource = (ROOT / path).resolve()
         if not resource.is_relative_to(ROOT):
             return route.abort()
