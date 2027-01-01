@@ -456,8 +456,22 @@ document.addEventListener('DOMContentLoaded', function () {
     const parts = document.querySelectorAll('.hm-part');
     const decoder = document.createElement('textarea');
 
+    // Index records are data, never HTML or arbitrary navigation targets.
+    function safeWordUrl(value) {
+        if (typeof value !== 'string' || /[\s<>"'\\]/.test(value)) return '';
+        try {
+            const u = new URL(value);
+            return u.protocol === 'https:' && u.hostname === 'phrasalverb.org' &&
+                !u.username && !u.password && !u.port && !u.search && !u.hash &&
+                /^\/phrasal-verbs\/[a-z0-9-]+\/$/.test(u.pathname) &&
+                !['/ara/', '/hakkimizda/', '/iletisim/', '/gizlilik-politikasi/', '/kullanim-sartlari/'].some(s => u.pathname.endsWith(s))
+                ? u.href : '';
+        } catch { return ''; }
+    }
+
     function decodeHTML(str) {
-        decoder.innerHTML = str || '';
+        // Decode character references only; raw markup cannot close the textarea.
+        decoder.innerHTML = typeof str === 'string' ? str.replace(/</g, '&lt;').replace(/>/g, '&gt;') : '';
         return decoder.value;
     }
 
@@ -550,7 +564,9 @@ document.addEventListener('DOMContentLoaded', function () {
             streakEl.textContent = streak;
             msgEl.className = 'hm-msg win';
             msgEl.textContent = '🎉 Tebrikler! Doğru bildin: ' + target.toLowerCase();
-            detailLink.href = current.permalink || '#';
+            const url = safeWordUrl(current.permalink);
+            if (url) detailLink.href = url;
+            else detailLink.removeAttribute('href');
             detailLink.style.display = 'inline-block';
         } else if (wrongCount >= MAX_WRONG) {
             gameOver = true;
@@ -558,7 +574,9 @@ document.addEventListener('DOMContentLoaded', function () {
             streakEl.textContent = streak;
             msgEl.className = 'hm-msg lose';
             msgEl.textContent = 'Bilemedin! Doğru cevap: ' + target.toLowerCase();
-            detailLink.href = current.permalink || '#';
+            const url = safeWordUrl(current.permalink);
+            if (url) detailLink.href = url;
+            else detailLink.removeAttribute('href');
             detailLink.style.display = 'inline-block';
         }
     }
@@ -603,12 +621,13 @@ document.addEventListener('DOMContentLoaded', function () {
     fetch('\/index.json')
         .then(r => r.json())
         .then(data => {
+            if (!Array.isArray(data)) throw new Error('Geçersiz kelime listesi');
             words = data.filter(item => {
-                if (!(item.permalink && item.permalink.includes('/phrasal-verbs/') && item.description)) return false;
-                if (['/ara/', '/hakkimizda/', '/iletisim/', '/gizlilik-politikasi/', '/kullanim-sartlari/'].some(s => item.permalink.includes(s))) return false;
+                if (!item || !safeWordUrl(item.permalink) || typeof item.description !== 'string' || !item.description) return false;
                 const w = extractWord(item.title);
                 return /^[A-Z\s-]+$/.test(w) && w.length >= 4 && w.length <= 24;
             });
+            if (!words.length) throw new Error('Geçerli kelime bulunamadı');
             startNewGame();
         })
         .catch(() => {
