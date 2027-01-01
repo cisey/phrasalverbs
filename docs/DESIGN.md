@@ -1,6 +1,6 @@
 # Görsel tasarım ve test
 
-Phrasal Verb Rehberi, [ortak tasarım standardını](https://github.com/cisey/cisey/blob/main/DESIGN_SYSTEM.md) sıcak nötr zeminler, sistem fontu, 12 px kartlar, 10 px kontroller, 44 px dokunma hedefleri ve görünür klavye odağı ile uygular. Terracotta vurgu korunur. Düzen ekran genişliğine uyarlanır; ayrı görünüm seçimi yoktur.
+Phrasal Verb Rehberi, ortak tasarım standardını sıcak nötr zeminler, sistem fontu, 12 px kartlar, 10 px kontroller, 44 px dokunma hedefleri ve görünür klavye odağı ile uygular. Terracotta vurgu korunur. Düzen ekran genişliğine uyarlanır; ayrı görünüm seçimi yoktur.
 
 Site, Hugo/PaperMod tarafından üretilmiş HTML çıktısını içerir. Kaynak şablonlar bu depoda bulunmadığından tüm HTML belgelerine aynı yerel tema betiği etiketi bir defa eklenir. Yeniden üretimde bu etiket korunmalıdır: `<script defer src="/assets/js/theme.js"></script>`. Betik eski `pref-theme` tercih anahtarını korur; tercih yoksa sistem temasını izler ve depolama kapalı olsa da sekme içinde çalışır. Sözlük verileri, bağlantılar ve oyun davranışı değiştirilmez.
 
